@@ -49,12 +49,8 @@
                 "input": "public"
               }
             ],
-            "styles": [
-              "src/styles.css"
-            ],
-            "polyfills": [
-              "@angular/localize/init"
-            ]
+            "styles": ["src/styles.css"],
+            "polyfills": ["@angular/localize/init"]
           },
           "configurations": {
             "production": {
@@ -97,26 +93,22 @@
     "@uiowa/date-range-picker": {
       "projectType": "library",
       "root": "projects/uiowa/date-range-picker",
-      "sourceRoot": "projects/uiowa/date-range-picker/src",
+      "sourceRoot": "projects/uiowa/date-range-picker",
       "prefix": "lib",
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "projects/uiowa/date-range-picker/tsconfig.lib.json"
+          },
           "configurations": {
-            "production": {
-              "tsConfig": "projects/uiowa/date-range-picker/tsconfig.lib.prod.json"
-            },
+            "production": {},
             "development": {
-              "tsConfig": "projects/uiowa/date-range-picker/tsconfig.lib.json"
+              "compilationMode": "full",
+              "declarationMap": true
             }
           },
           "defaultConfiguration": "production"
-        },
-        "test": {
-          "builder": "@angular/build:unit-test",
-          "options": {
-            "tsConfig": "projects/uiowa/date-range-picker/tsconfig.spec.json"
-          }
         }
       }
     }

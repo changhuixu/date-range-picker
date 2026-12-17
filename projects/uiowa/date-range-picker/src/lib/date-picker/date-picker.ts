@@ -1,12 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  input,
-  linkedSignal,
-  model,
-} from '@angular/core';
+import { Component, computed, inject, input, linkedSignal, model } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
   NgbCalendar,
@@ -26,12 +18,11 @@ import { NativeDateParserFormatter } from '../native-date-parser-formatter';
   ],
   templateUrl: './date-picker.html',
   styleUrl: './date-picker.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DatePicker {
   idFromInput = input('', { alias: 'id' });
   id = computed(
-    () => this.idFromInput() || `date-picker-` + Math.random().toString(36).substring(4)
+    () => this.idFromInput() || `date-picker-` + Math.random().toString(36).substring(4),
   );
   date = model<Date | null>(null);
   disabled = input(false);
@@ -49,11 +40,10 @@ export class DatePicker {
   allowClear = input(false);
 
   ngbDate = linkedSignal<NgbDate | null>(() =>
-    this.date() ? NgbDate.from(this.dateAdapter.fromModel(this.date()!)) : null
+    this.date() ? NgbDate.from(this.dateAdapter.fromModel(this.date()!)) : null,
   );
   today = inject(NgbCalendar).getToday();
-
-  constructor(private readonly dateAdapter: NgbDateNativeAdapter) {}
+  private readonly dateAdapter = inject(NgbDateNativeAdapter);
 
   onDateChange(date: NgbDate) {
     const newDate = this.dateAdapter.toModel(date);

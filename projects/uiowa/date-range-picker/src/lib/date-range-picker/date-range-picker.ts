@@ -1,8 +1,8 @@
 import {
   AfterViewInit,
-  ChangeDetectionStrategy,
   Component,
   computed,
+  inject,
   input,
   linkedSignal,
   model,
@@ -18,36 +18,34 @@ import { DateRange, isValidDate } from '../models/date-range';
   providers: [NgbDateNativeAdapter],
   templateUrl: './date-range-picker.html',
   styleUrl: './date-range-picker.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DateRangePicker implements AfterViewInit {
   idFromInput = input('', { alias: 'id' });
   id = computed(
-    () => this.idFromInput() || `date-range-picker-` + Math.random().toString(36).substring(4)
+    () => this.idFromInput() || `date-range-picker-` + Math.random().toString(36).substring(4),
   );
   dateRange = model<DateRange>(new DateRange());
   fromDate = linkedSignal<NgbDate | null>(() =>
     this.dateRange().start
       ? NgbDate.from(this.dateAdapter.fromModel(this.dateRange().start)!)
-      : null
+      : null,
   );
   toDate = linkedSignal<NgbDate | null>(() =>
-    this.dateRange().end ? NgbDate.from(this.dateAdapter.fromModel(this.dateRange().end)!) : null
+    this.dateRange().end ? NgbDate.from(this.dateAdapter.fromModel(this.dateRange().end)!) : null,
   );
   minDate = input<Date | undefined>();
   min = computed(() =>
-    this.minDate() ? NgbDate.from(this.dateAdapter.fromModel(this.minDate()!)!) : null
+    this.minDate() ? NgbDate.from(this.dateAdapter.fromModel(this.minDate()!)!) : null,
   );
   max = computed(() =>
-    this.maxDate() ? NgbDate.from(this.dateAdapter.fromModel(this.maxDate()!)!) : null
+    this.maxDate() ? NgbDate.from(this.dateAdapter.fromModel(this.maxDate()!)!) : null,
   );
   maxDate = input<Date | undefined>();
   disabled = input(false);
   hoveredDate: NgbDate | null = null;
 
   private dp = viewChild(NgbInputDatepicker);
-
-  constructor(private readonly dateAdapter: NgbDateNativeAdapter) {}
+  private readonly dateAdapter = inject(NgbDateNativeAdapter);
 
   ngAfterViewInit(): void {
     this.formatInputText();
@@ -72,8 +70,8 @@ export class DateRangePicker implements AfterViewInit {
     this.dateRange.set(
       new DateRange(
         this.dateAdapter.toModel(this.fromDate()),
-        this.dateAdapter.toModel(this.toDate())
-      )
+        this.dateAdapter.toModel(this.toDate()),
+      ),
     );
   }
 
@@ -92,8 +90,8 @@ export class DateRangePicker implements AfterViewInit {
 
   isHovered(date: NgbDate) {
     return (
-      this.fromDate &&
-      !this.toDate &&
+      this.fromDate() &&
+      !this.toDate() &&
       this.hoveredDate &&
       date.after(this.fromDate()) &&
       date.before(this.hoveredDate)

@@ -26,6 +26,7 @@ jobs:
 
       - name: Run e2e tests 🧪
         run: |
+          npx cypress install
           npm run cypress:verify
           npm run cypress:run
 

@@ -86,6 +86,24 @@ describe('date-range-picker tests', () => {
     });
   });
 
+  it('should preview a range only while selecting its end date', () => {
+    cy.get('[data-cy=both-dates-not-null] input').click();
+    cy.get('[aria-label="Tuesday, October 16, 2018"] > .custom-day').click();
+    cy.get('[aria-label="Friday, October 19, 2018"] > .custom-day').trigger('mouseenter');
+    cy.get('[aria-label="Wednesday, October 17, 2018"] > .custom-day')
+      .should('have.class', 'range')
+      .and('have.class', 'faded');
+    cy.get('[aria-label="Friday, October 19, 2018"] > .custom-day').trigger('mouseleave');
+    cy.get('[aria-label="Wednesday, October 17, 2018"] > .custom-day')
+      .should('not.have.class', 'range');
+
+    cy.get('[aria-label="Friday, October 19, 2018"] > .custom-day').click();
+    cy.get('[data-cy=both-dates-not-null] input').click();
+    cy.get('[aria-label="Monday, October 22, 2018"] > .custom-day').trigger('mouseenter');
+    cy.get('[aria-label="Saturday, October 20, 2018"] > .custom-day')
+      .should('not.have.class', 'range');
+  });
+
   it('should change dates using keyboard', () => {
     cy.get('ngb-datepicker').should('not.exist');
     cy.get('[data-cy=both-dates-not-null] input').click();

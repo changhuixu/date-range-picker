@@ -1,12 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  input,
-  output,
-  signal,
-  SimpleChanges,
-} from '@angular/core';
+import { Component, computed, input, output, signal, SimpleChanges } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DatePicker } from '../../../projects/uiowa/date-range-picker/src/public-api';
 
@@ -15,12 +7,11 @@ import { DatePicker } from '../../../projects/uiowa/date-range-picker/src/public
   imports: [FormsModule, DatePicker],
   templateUrl: './date-time-input.html',
   styleUrl: './date-time-input.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DateTimeInput {
   idFromInput = input('', { alias: 'id' });
   id = computed(
-    () => this.idFromInput() || `date-time-input-` + Math.random().toString(36).substring(4)
+    () => this.idFromInput() || `date-time-input-` + Math.random().toString(36).substring(4),
   );
   t = signal<Date>(new Date());
   date = input(new Date());
@@ -50,7 +41,7 @@ export class DateTimeInput {
     }
   }
 
-  updateTime() {
+  updateTime(date: Date = this.date()) {
     let hour = 0;
     if (this.hours === 12) {
       hour = this.meridiem() === 'AM' ? 0 : 12;
@@ -59,12 +50,12 @@ export class DateTimeInput {
     }
 
     const newDate = new Date(
-      this.date().getFullYear(),
-      this.date().getMonth(),
-      this.date().getDate(),
+      date.getFullYear(),
+      date.getMonth(),
+      date.getDate(),
       hour,
       this.minutes,
-      0
+      0,
     );
     this.dateChange.emit(newDate);
   }

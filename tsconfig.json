@@ -5,7 +5,7 @@
   "compilerOptions": {
     "paths": {
       "@uiowa/date-range-picker": [
-        "./dist/uiowa/date-range-picker"
+        "./dist/@uiowa/date-range-picker"
       ]
     },
     "strict": true,

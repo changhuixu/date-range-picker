@@ -102,6 +102,19 @@ describe('date-picker tests', () => {
     cy.get('date-picker ngb-datepicker').should('not.exist');
     cy.get('#date10').should('contain.text', '');
   });
+
+  it('should preserve the time when changing the date and preserve the date when changing the time', () => {
+    cy.get('#date-time-input9-date').click();
+    cy.get('[aria-label="Monday, July 25, 2022"] > .custom-day').click();
+    cy.get('#date-time-input9-date').should('have.value', '07/25/2022');
+    cy.get('#date9').should('have.text', '07/25/2022 22:45 PM');
+
+    cy.get('#date-time-input9-hours').select('11');
+    cy.get('#date-time-input9-minutes').select('30');
+    cy.get('#date9').should('have.text', '07/25/2022 23:30 PM');
+    cy.get('#date-time-input button.btn-outline-primary').click();
+    cy.get('#date9').should('have.text', '07/25/2022 11:30 AM');
+  });
 });
 
 const toISOStringWithTimezone = (x: Date): string => {

@@ -7,7 +7,7 @@
       [minDate]="min()"
       [maxDate]="max()"
       [isInvalid]="isInvalid()"
-      (dateChange)="updateTime()"
+      (dateChange)="updateTime($event!)"
     />
   </div>
   <div>

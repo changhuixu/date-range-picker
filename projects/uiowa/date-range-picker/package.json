@@ -1,6 +1,9 @@
 {
   "name": "@uiowa/date-range-picker",
   "version": "21.0.0",
+  "exports": {
+    ".": "./src/public-api.ts"
+  },
   "author": "Changhui Xu <changhui-xu@uiowa.edu>",
   "description": "An Angular library for date range picker.",
   "keywords": [
@@ -19,9 +22,6 @@
     "@angular/common": ">=21.0.0",
     "@angular/core": ">=21.0.0",
     "@ng-bootstrap/ng-bootstrap": ">=20.0.0"
-  },
-  "dependencies": {
-    "tslib": "^2.3.0"
   },
   "sideEffects": false
 }
