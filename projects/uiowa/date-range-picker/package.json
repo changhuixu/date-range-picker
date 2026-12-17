@@ -1,6 +1,6 @@
 {
   "name": "@uiowa/date-range-picker",
-  "version": "21.0.0",
+  "version": "22.0.0",
   "exports": {
     ".": "./src/public-api.ts"
   },
@@ -19,9 +19,10 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@angular/common": ">=21.0.0",
-    "@angular/core": ">=21.0.0",
-    "@ng-bootstrap/ng-bootstrap": ">=20.0.0"
+    "@angular/common": ">=22.0.0",
+    "@angular/core": ">=22.0.0",
+    "@angular/forms": ">=22.0.0",
+    "@ng-bootstrap/ng-bootstrap": ">=21.0.0"
   },
   "sideEffects": false
 }

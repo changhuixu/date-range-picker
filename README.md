@@ -2,6 +2,8 @@
 
 An Angular library of Date Range Picker. Dependencies: Angular, ng-bootstrap, Bootstrap >4 (css)
 
+Since **v22.0.0**, this library requires Angular >=22 and ng-bootstrap >=21.
+
 Since **v21.0.0**, this library is only compatible with Angular >=21 and ng-bootstrap >=20. The library provides standalone components.
 
 Since **v19.0.0**, this library is only compatible with Angular >=19 and ng-bootstrap >=18.
@@ -25,7 +27,7 @@ npm i @uiowa/date-range-picker
 
 ## [Demo](https://changhuixu.github.io/date-range-picker/)
 
-![date range picker demo](./date-range-picker-demo.gif)
+![date range picker demo](https://raw.githubusercontent.com/changhuixu/date-range-picker/main/date-range-picker-demo.gif)
 
 ## Models
 
@@ -61,7 +63,7 @@ const d5 = DateRange.nextMonth();
 
 ```typescript
 import { Component, OnInit } from '@angular/core';
-import { DatePicker, DateRange. DateRangePicker } from '@uiowa/date-range-picker';
+import { DatePicker, DateRange, DateRangePicker } from '@uiowa/date-range-picker';
 
 @Component({
   // ...
