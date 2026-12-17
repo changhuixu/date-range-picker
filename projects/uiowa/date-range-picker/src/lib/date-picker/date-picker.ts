@@ -7,6 +7,7 @@ import {
   NgbDateParserFormatter,
   NgbInputDatepicker,
 } from '@ng-bootstrap/ng-bootstrap';
+import { toDateBound } from '../date-bound';
 import { NativeDateParserFormatter } from '../native-date-parser-formatter';
 
 @Component({
@@ -29,12 +30,16 @@ export class DatePicker {
   minDate = input<Date>();
   ngbMinDate = computed(() => {
     const min = this.minDate();
-    return min ? this.dateAdapter.fromModel(min)! : { year: 2000, month: 1, day: 1 };
+    return min == null
+      ? { year: 2000, month: 1, day: 1 }
+      : toDateBound(this.dateAdapter, min, 'DatePicker: minDate');
   });
   maxDate = input<Date>();
   ngbMaxDate = computed(() => {
     const max = this.maxDate();
-    return max ? this.dateAdapter.fromModel(max)! : { year: 2099, month: 12, day: 31 };
+    return max == null
+      ? { year: 2099, month: 12, day: 31 }
+      : toDateBound(this.dateAdapter, max, 'DatePicker: maxDate');
   });
   isInvalid = input(false);
   allowClear = input(false);
@@ -42,12 +47,24 @@ export class DatePicker {
   ngbDate = linkedSignal<NgbDate | null>(() =>
     this.date() ? NgbDate.from(this.dateAdapter.fromModel(this.date()!)) : null,
   );
-  today = inject(NgbCalendar).getToday();
+  private readonly calendar = inject(NgbCalendar);
   private readonly dateAdapter = inject(NgbDateNativeAdapter);
+
+  get today(): NgbDate {
+    return this.calendar.getToday();
+  }
 
   onDateChange(date: NgbDate) {
     const newDate = this.dateAdapter.toModel(date);
     if (newDate) this.date.set(newDate);
+  }
+
+  selectToday(datepicker: NgbInputDatepicker) {
+    const today = this.today;
+    if (this.isDisabled(today)) return;
+    this.ngbDate.set(today);
+    this.onDateChange(today);
+    datepicker.close();
   }
 
   isWeekend(date: NgbDate) {

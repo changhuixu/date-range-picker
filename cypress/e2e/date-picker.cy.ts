@@ -103,6 +103,50 @@ describe('date-picker tests', () => {
     cy.get('#date10').should('contain.text', '');
   });
 
+  it('should keep Today within the date limits and update it after the date changes', () => {
+    cy.clock(new Date(2018, 0, 14, 12).getTime(), ['Date']);
+    cy.get('#date-picker8').click();
+    cy.contains('ngb-datepicker button', 'Today').should('be.disabled');
+    cy.get('#date-picker8').click();
+
+    cy.clock().then((clock) => clock.setSystemTime(new Date(2018, 0, 15, 12).getTime()));
+    cy.get('#date-picker8').click();
+    cy.contains('ngb-datepicker button', 'Today').should('be.enabled').click();
+    cy.get('#date-picker8').should('have.value', '01/15/2018');
+
+    cy.clock().then((clock) => clock.setSystemTime(new Date(2018, 0, 16, 12).getTime()));
+    cy.get('#date-picker8').click();
+    cy.contains('ngb-datepicker button', 'Today').click();
+    cy.get('#date-picker8').should('have.value', '01/16/2018');
+
+    cy.clock().then((clock) => clock.setSystemTime(new Date(2099, 11, 31, 23, 59).getTime()));
+    cy.get('#date-picker8').click();
+    cy.contains('ngb-datepicker button', 'Today').should('be.enabled');
+    cy.clock().then((clock) => clock.setSystemTime(new Date(2100, 0, 1, 0, 1).getTime()));
+    cy.contains('ngb-datepicker button', 'Today').click();
+    cy.contains('ngb-datepicker button', 'Today').should('be.disabled');
+    cy.get('#date-picker8').should('have.value', '01/16/2018');
+  });
+
+  it('should not submit a form when using Today or Clear', () => {
+    cy.get('#date-picker2 date-picker').then(($picker) => {
+      const onSubmit = cy.stub().as('formSubmit');
+      const form = $picker[0].ownerDocument.createElement('form');
+      $picker[0].before(form);
+      form.appendChild($picker[0]);
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        onSubmit();
+      });
+    });
+
+    cy.get('#date-picker10').click();
+    cy.contains('ngb-datepicker button', 'Today').should('have.prop', 'type', 'button').click();
+    cy.get('#date-picker10').click();
+    cy.contains('ngb-datepicker button', 'Clear').should('have.prop', 'type', 'button').click();
+    cy.get('@formSubmit').should('not.have.been.called');
+  });
+
   it('should preserve the time when changing the date and preserve the date when changing the time', () => {
     cy.get('#date-time-input9-date').click();
     cy.get('[aria-label="Monday, July 25, 2022"] > .custom-day').click();

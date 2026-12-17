@@ -1,15 +1,19 @@
 import {
-  AfterViewInit,
   Component,
   computed,
   inject,
   input,
   linkedSignal,
   model,
-  viewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { NgbDate, NgbDateNativeAdapter, NgbInputDatepicker } from '@ng-bootstrap/ng-bootstrap';
+import {
+  NgbDate,
+  NgbDateNativeAdapter,
+  NgbInputDatepicker,
+  NgbInputDatepickerConfig,
+} from '@ng-bootstrap/ng-bootstrap';
+import { toDateBound } from '../date-bound';
 import { DateRange, isValidDate } from '../models/date-range';
 
 @Component({
@@ -19,7 +23,7 @@ import { DateRange, isValidDate } from '../models/date-range';
   templateUrl: './date-range-picker.html',
   styleUrl: './date-range-picker.css',
 })
-export class DateRangePicker implements AfterViewInit {
+export class DateRangePicker {
   idFromInput = input('', { alias: 'id' });
   id = computed(
     () => this.idFromInput() || `date-range-picker-` + Math.random().toString(36).substring(4),
@@ -34,27 +38,30 @@ export class DateRangePicker implements AfterViewInit {
     this.dateRange().end ? NgbDate.from(this.dateAdapter.fromModel(this.dateRange().end)!) : null,
   );
   minDate = input<Date | undefined>();
-  min = computed(() =>
-    this.minDate() ? NgbDate.from(this.dateAdapter.fromModel(this.minDate()!)!) : null,
-  );
-  max = computed(() =>
-    this.maxDate() ? NgbDate.from(this.dateAdapter.fromModel(this.maxDate()!)!) : null,
-  );
+  min = computed(() => {
+    const min = this.minDate();
+    return min == null
+      ? null
+      : NgbDate.from(toDateBound(this.dateAdapter, min, 'DateRangePicker: minDate'));
+  });
+  max = computed(() => {
+    const max = this.maxDate();
+    return max == null
+      ? null
+      : NgbDate.from(toDateBound(this.dateAdapter, max, 'DateRangePicker: maxDate'));
+  });
   maxDate = input<Date | undefined>();
   disabled = input(false);
   hoveredDate: NgbDate | null = null;
 
-  private dp = viewChild(NgbInputDatepicker);
   private readonly dateAdapter = inject(NgbDateNativeAdapter);
+  private readonly datepickerConfig = inject(NgbInputDatepickerConfig);
 
-  ngAfterViewInit(): void {
-    this.formatInputText();
-    if (this.fromDate()) {
-      this.dp()!.startDate = {
-        year: this.fromDate()!.year,
-        month: this.fromDate()!.month,
-      };
+  toggle(datepicker: NgbInputDatepicker) {
+    if (!datepicker.isOpen()) {
+      datepicker.startDate = this.fromDate() ?? this.datepickerConfig.startDate;
     }
+    datepicker.toggle();
   }
 
   onDateChange(date: NgbDate, dp: NgbInputDatepicker) {
@@ -105,6 +112,10 @@ export class DateRangePicker implements AfterViewInit {
     const d = new Date(date.year, date.month - 1, date.day);
     return d.getDay() === 0 || d.getDay() === 6;
   }
-  isDisabled = (date: NgbDate) => date.after(this.max()) || date.before(this.min());
+  isDisabled = (date: NgbDate) => {
+    const min = this.min();
+    const max = this.max();
+    return date.after(max) || date.before(min);
+  };
   isInFuture = (date: NgbDate) => date.after(this.toDate());
 }

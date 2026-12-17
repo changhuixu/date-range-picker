@@ -104,6 +104,24 @@ describe('date-range-picker tests', () => {
       .should('not.have.class', 'range');
   });
 
+  it('should reopen at the start month of the newly selected range', () => {
+    cy.get('[data-cy=both-dates-not-null] input').click();
+    cy.get('[aria-label="Tuesday, November 6, 2018"] > .custom-day').click();
+    cy.get('.ngb-dp-month-name').first().should('contain.text', 'October 2018');
+    cy.get('[aria-label="Friday, November 16, 2018"] > .custom-day').click();
+    cy.get('ngb-datepicker').should('not.exist');
+
+    cy.get('[data-cy=both-dates-not-null] .input-group > button').click();
+    cy.get('.ngb-dp-month-name').first().should('contain.text', 'November 2018');
+    cy.get('[aria-label="Tuesday, November 6, 2018"] > .custom-day')
+      .should('have.class', 'range');
+    cy.get('[data-cy=both-dates-not-null] .input-group > button').click();
+    cy.get('[data-cy=both-dates-not-null] input')
+      .focus()
+      .trigger('keydown', { key: 'Enter', code: 'Enter' });
+    cy.get('.ngb-dp-month-name').first().should('contain.text', 'November 2018');
+  });
+
   it('should change dates using keyboard', () => {
     cy.get('ngb-datepicker').should('not.exist');
     cy.get('[data-cy=both-dates-not-null] input').click();

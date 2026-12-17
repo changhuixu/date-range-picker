@@ -43,7 +43,13 @@ const d5 = DateRange.nextMonth();
 
 - `<date-picker />`: a wrapper of ng-bootstrap date picker
 
+  By default, selectable dates are January 1, 2000 through December 31, 2099, inclusive.
+  Supply `minDate` and/or `maxDate` to override the corresponding limit.
+  Each supplied bound must be a valid `Date`; an invalid bound throws an error.
+
 - `<date-range-picker />`: a date range picker based on ng-bootstrap
+
+  Optional `minDate` and `maxDate` bounds must be valid `Date` values; an invalid bound throws an error.
 
 ## Usage
 

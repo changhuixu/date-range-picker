@@ -57,13 +57,16 @@
 <ng-template #footerTemplate>
   <hr class="my-0" />
   <button
+    type="button"
     class="btn btn-primary btn-sm m-2 float-start"
-    (click)="ngbDate.set(today); onDateChange(today); d.close()"
+    [disabled]="isDisabled(today)"
+    (click)="selectToday(d)"
   >
     Today
   </button>
   @if(allowClear()){
   <button
+    type="button"
     class="btn btn-secondary btn-sm m-2 float-end"
     (click)="ngbDate.set(null); date.set(null); d.close()"
   >

@@ -14,8 +14,8 @@
     [showWeekNumbers]="false"
     [markDisabled]="isDisabled"
     [firstDayOfWeek]="7"
-    (click)="dp.toggle()"
-    (keydown.enter)="dp.toggle()"
+    (click)="toggle(dp)"
+    (keydown.enter)="toggle(dp)"
     (dateSelect)="onDateChange($event, dp)"
     title="click to select a date range"
     [value]="formatInputText()"
@@ -23,7 +23,7 @@
   <button
     type="button"
     class="btn btn-outline-secondary d-flex align-items-center"
-    (click)="dp.toggle()"
+    (click)="toggle(dp)"
     [disabled]="disabled()"
   >
     📅
